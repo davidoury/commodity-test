@@ -1,0 +1,65 @@
+project:
+  name: "commodity-quant"
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  output_dir: "outputs/phase1"
+
+phase1:
+  # Common overlapping window across all 8 TurtleTrader commodities
+  start_date: "1983-03-30"
+  end_date: "2002-10-01"
+  roll_trigger: "open_interest"          # Open interest crossover (strictly forward)
+  adjustment_method: "ratio"             # Ratio (proportional) back-adjustment
+  return_type: "log"                     # Single-contract log returns
+  min_oi_threshold: 0                    # Minimum OI required for crossover eligibility
+  rolling_vol_window: 63                 # ~1 trading quarter for volatility stability check
+
+universe:
+  CL:
+    name: "Crude Oil"
+    sector: "Energy"
+    zip_file: "cl.zip"
+    quote_unit: "USD/bbl"
+    point_multiplier: 1000.0
+  HO:
+    name: "Heating Oil"
+    sector: "Energy"
+    zip_file: "ho.zip"
+    quote_unit: "cents/gal"
+    point_multiplier: 420.0
+  GC:
+    name: "Gold"
+    sector: "Metals"
+    zip_file: "gc.zip"
+    quote_unit: "USD/oz"
+    point_multiplier: 100.0
+  SI:
+    name: "Silver"
+    sector: "Metals"
+    zip_file: "si.zip"
+    quote_unit: "cents/oz"
+    point_multiplier: 50.0
+  HG:
+    name: "Copper (High Grade)"
+    sector: "Metals"
+    zip_file: "hg.zip"
+    quote_unit: "cents/lb"
+    point_multiplier: 250.0
+  C:
+    name: "Corn"
+    sector: "Agriculture"
+    zip_file: "c.zip"
+    quote_unit: "cents/bu"
+    point_multiplier: 50.0
+  S:
+    name: "Soybeans"
+    sector: "Agriculture"
+    zip_file: "s.zip"
+    quote_unit: "cents/bu"
+    point_multiplier: 50.0
+  W:
+    name: "Wheat"
+    sector: "Agriculture"
+    zip_file: "w.zip"
+    quote_unit: "cents/bu"
+    point_multiplier: 50.0

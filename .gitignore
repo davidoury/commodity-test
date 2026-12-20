@@ -1,0 +1,17 @@
+# Local Python runtime and virtual environment
+.venv/
+.python/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Raw data archives (keep local; do not redistribute) and generated outputs
+data/raw/*.zip
+data/processed/
+outputs/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
